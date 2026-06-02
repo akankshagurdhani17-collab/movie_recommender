@@ -1,0 +1,313 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Movie Recommender</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<form method="post">-->
+<!--    <label>Enter name:</label>-->
+<!--    <input type="text" name="inp1">-->
+<!--    <br><br>-->
+
+<!--    <label>Select Favorite Genre:</label>-->
+<!--    <select name="inp2">-->
+<!--        <option>&#45;&#45;Choose One&#45;&#45;</option>-->
+<!--        <option value="Action">Action</option>-->
+<!--        <option value="Comedy">Comedy</option>-->
+<!--        <option value="Horror">Horror</option>-->
+<!--        <option value="Sci-Fi">Sci-Fi</option>-->
+<!--        <option value="Thriller">Thriller</option>-->
+<!--        <option value="Romance">Romance</option>-->
+<!--    </select>-->
+<!--    <br><br>-->
+
+<!--    <label>Select Preferred OTT:</label>-->
+<!--    <select name="inp3">-->
+<!--        <option>&#45;&#45;Choose One&#45;&#45;</option>-->
+<!--        <option value="Netflix">Netflix</option>-->
+<!--        <option value="Amazon Prime">Amazon Prime</option>-->
+<!--        <option value="Disney+ Hotstar">Disney+ Hotstar</option>-->
+<!--        <option value="JioHotstar">JioHotstar</option>-->
+<!--        <option value="SonyLIV">SonyLIV</option>-->
+<!--        <option value="Zee5">Zee5</option>-->
+<!--    </select>-->
+<!--    <br><br>-->
+
+<!--    <label>Select Language:</label>-->
+<!--    <select name="inp4">-->
+<!--        <option>&#45;&#45;Choose One&#45;&#45;</option>-->
+<!--        <option value="English">English</option>-->
+<!--        <option value="Korean">Korean</option>-->
+<!--        <option value="Japanese">Japanese</option>-->
+<!--        <option value="Tamil">Tamil</option>-->
+<!--        <option value="Telugu">Telugu</option>-->
+<!--        <option value="Hindi">Hindi</option>-->
+<!--    </select>-->
+<!--    <br><br>-->
+
+<!--    <label>Select Content Type:</label>-->
+<!--    <select name="inp5">-->
+<!--        <option>&#45;&#45;Choose One&#45;&#45;</option>-->
+<!--        <option value="Movie">Movie</option>-->
+<!--        <option value="Web Series">Web Series</option>-->
+<!--        <option value="Anime">Anime</option>-->
+<!--        <option value="Documentary">Documentary</option>-->
+<!--        <option value="Animation">Animation</option>-->
+<!--        <option value="Any">Any</option>-->
+<!--    </select>-->
+<!--    <br><br>-->
+
+<!--    <label>Select Age Rating:</label>-->
+<!--    <select name="inp6">-->
+<!--        <option>&#45;&#45;Choose One&#45;&#45;</option>-->
+<!--        <option value="Family Friendly">Family Friendly</option>-->
+<!--        <option value="Teen">Teen</option>-->
+<!--        <option value="Adult">Adult</option>-->
+<!--        <option value="Toddler">Toddler</option>-->
+<!--    </select>-->
+<!--    <br><br>-->
+
+<!--    <label>Select Release Year:</label>-->
+<!--    <select name="inp7">-->
+<!--        <option>&#45;&#45;Choose One&#45;&#45;</option>-->
+<!--        <option value="Latest Releases (2024-2026)">Latest Releases (2024-2026)</option>-->
+<!--        <option value="Last 5 Years">Last 5 Years</option>-->
+<!--        <option value="Classics (Before 2010)">Classics (Before 2010)</option>-->
+<!--        <option value="Any">Any</option>-->
+<!--    </select>-->
+<!--    <br><br>-->
+
+<!--    <input  type="submit">-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Recommender</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+}
+
+.form-card{
+    background:rgba(20,20,20,0.92);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:40px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.heading h1{
+    color:#fff;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.heading p{
+    color:#bdbdbd;
+    font-size:0.95rem;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+label{
+    display:block;
+    color:#f5f5f5;
+    margin-bottom:8px;
+    font-size:0.95rem;
+    font-weight:500;
+}
+
+input[type="text"],
+select{
+    width:100%;
+    padding:14px 16px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#2b2b2b;
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input[type="text"]:focus,
+select:focus{
+    background:#343434;
+    box-shadow:0 0 0 2px #e50914;
+}
+
+select{
+    cursor:pointer;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#e50914,#ff3c3c);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(229,9,20,0.4);
+}
+
+@media(max-width:768px){
+
+    .form-card{
+        padding:25px;
+    }
+
+    .heading h1{
+        font-size:1.7rem;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <div class="heading">
+            <h1>🎬 AI Movie Recommender</h1>
+            <p>Get personalized OTT recommendations based on your preferences</p>
+        </div>
+
+        <form method="post">
+
+            <div class="form-group">
+                <label>Enter Name</label>
+                <input type="text" name="inp1" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label>Select Favorite Genre</label>
+                <select name="inp2">
+                    <option>--Choose One--</option>
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Romance">Romance</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Preferred OTT</label>
+                <select name="inp3">
+                    <option>--Choose One--</option>
+                    <option value="Netflix">Netflix</option>
+                    <option value="Amazon Prime">Amazon Prime</option>
+                    <option value="Disney+ Hotstar">Disney+ Hotstar</option>
+                    <option value="JioHotstar">JioHotstar</option>
+                    <option value="SonyLIV">SonyLIV</option>
+                    <option value="Zee5">Zee5</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Language</label>
+                <select name="inp4">
+                    <option>--Choose One--</option>
+                    <option value="English">English</option>
+                    <option value="Korean">Korean</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Hindi">Hindi</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Content Type</label>
+                <select name="inp5">
+                    <option>--Choose One--</option>
+                    <option value="Movie">Movie</option>
+                    <option value="Web Series">Web Series</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Documentary">Documentary</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Any">Any</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Age Rating</label>
+                <select name="inp6">
+                    <option>--Choose One--</option>
+                    <option value="Family Friendly">Family Friendly</option>
+                    <option value="Teen">Teen</option>
+                    <option value="Adult">Adult</option>
+                    <option value="Toddler">Toddler</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Release Year</label>
+                <select name="inp7">
+                    <option>--Choose One--</option>
+                    <option value="Latest Releases (2024-2026)">Latest Releases (2024-2026)</option>
+                    <option value="Last 5 Years">Last 5 Years</option>
+                    <option value="Classics (Before 2010)">Classics (Before 2010)</option>
+                    <option value="Any">Any</option>
+                </select>
+            </div>
+
+            <input type="submit" value="Get Recommendations" class="submit-btn">
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
